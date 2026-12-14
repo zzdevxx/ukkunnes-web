@@ -26,6 +26,15 @@
   --line: rgba(76, 29, 149, 0.16);
 }
 
+/* Horizontal nav strip on small screens: scrollable, no visible scrollbar. */
+.nav-scroll {
+  scrollbar-width: none;
+}
+
+.nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 /* Dark mode: pure neutral dark grey surfaces, deep violet accent. */
 :root[data-theme="dark"] {
   color-scheme: dark;

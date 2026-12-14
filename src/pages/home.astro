@@ -124,7 +124,7 @@ const VIDEOS = [
 
 <Base>
   <header class="border-b border-line bg-app-bg/85 backdrop-blur-sm">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6">
       <a href="/" class="flex min-h-11 items-center gap-3" aria-label="UKK Unnes, beranda">
         <span class="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-accent text-white" aria-hidden="true">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
@@ -137,20 +137,25 @@ const VIDEOS = [
         </span>
       </a>
 
-      <div class="flex flex-wrap items-center gap-x-1 gap-y-1">
-        <nav aria-label="Navigasi utama" class="flex flex-wrap items-center">
+      <nav
+        aria-label="Navigasi utama"
+        class="nav-scroll order-last -mx-1 w-full overflow-x-auto overscroll-x-contain lg:order-none lg:mx-0 lg:w-auto lg:overflow-visible"
+      >
+        <div class="flex min-w-max items-center gap-0.5 lg:justify-end">
           {
             NAV_LINKS.map((link) => (
               <a
                 href={link.href}
-                class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted underline-offset-4 transition hover:text-ink hover:underline hover:decoration-accent"
+                class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted underline-offset-4 transition hover:text-ink hover:underline hover:decoration-accent"
               >
                 {link.label}
               </a>
             ))
           }
-        </nav>
+        </div>
+      </nav>
 
+      <div class="ml-auto flex items-center gap-1.5">
         <button
           id="theme-toggle"
           type="button"
@@ -167,7 +172,11 @@ const VIDEOS = [
           </svg>
         </button>
 
-        <a href="/menfess/send" class="btn-primary ml-2 inline-flex min-h-11 items-center px-4 py-2 text-sm font-bold">
+        <a
+          href="/menfess/send"
+          aria-label="Kirim pesan Natal"
+          class="btn-primary ml-1 hidden min-h-11 items-center px-4 py-2 text-sm font-bold sm:inline-flex"
+        >
           Kirim pesan Natal
         </a>
       </div>
@@ -471,7 +480,7 @@ const VIDEOS = [
           href="https://zzdree.my.id"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-semibold text-accent-deep underline-offset-4 transition hover:underline"
+          class="inline-flex min-h-6 items-center font-semibold text-accent-deep underline-offset-4 transition hover:underline"
         >
           zzdree
         </a>{' '}
