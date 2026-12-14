@@ -126,8 +126,8 @@ const VIDEOS = [
   <div id="scroll-progress" aria-hidden="true" class="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-accent"></div>
 
   <header class="border-b border-line bg-app-bg/80 backdrop-blur-md lg:sticky lg:top-0 lg:z-40">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6">
-      <a href="/" class="flex min-h-11 items-center gap-3" aria-label="UKK UNNES, beranda">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+      <a href="/" class="flex min-h-11 items-center gap-3 lg:justify-self-start" aria-label="UKK UNNES, beranda">
         <img
           src="/ukk-logo.png"
           alt=""
@@ -143,9 +143,9 @@ const VIDEOS = [
 
       <nav
         aria-label="Navigasi utama"
-        class="nav-scroll order-last -mx-1 w-full overflow-x-auto overscroll-x-contain lg:order-none lg:mx-0 lg:w-auto lg:overflow-visible"
+        class="nav-scroll order-last -mx-1 w-full overflow-x-auto overscroll-x-contain lg:order-none lg:mx-0 lg:w-auto lg:justify-self-center lg:overflow-visible"
       >
-        <div class="flex min-w-max items-center gap-0.5 lg:justify-end">
+        <div class="flex min-w-max items-center gap-0.5 lg:justify-center">
           {
             NAV_LINKS.map((link) => (
               <a
@@ -159,7 +159,7 @@ const VIDEOS = [
         </div>
       </nav>
 
-      <div class="ml-auto flex items-center gap-1.5">
+      <div class="ml-auto flex items-center gap-1.5 lg:ml-0 lg:justify-self-end">
         <button
           id="theme-toggle"
           type="button"
