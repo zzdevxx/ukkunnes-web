@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 const NAV_LINKS = [
   { label: 'Tentang', href: '#tentang' },
   { label: 'Kegiatan', href: '#kegiatan' },
+  { label: 'Video', href: '#video' },
   { label: 'Natal 2026', href: '#natal' },
   { label: 'Media sosial', href: '#media' },
 ];
@@ -69,108 +70,140 @@ const FACTS = [
   { term: 'Wadah', value: 'Seluruh warga Kristiani Universitas Negeri Semarang' },
   { term: 'Sekretariat', value: 'Gedung UKM lantai 2, Universitas Negeri Semarang' },
 ];
+
+const FEATURED_VIDEO = {
+  id: '8dVElFzsCuM',
+  title: 'Profile Video | UKK UNNES 2026',
+};
+
+const VIDEOS = [
+  {
+    id: 'nlvZE_12a2A',
+    title: 'New Generation Launching | Expectant Generation | UKK UNNES 2026',
+  },
+  {
+    id: 'PAg8je0K4dg',
+    title: 'After Movie | Upgrading Pengurus | UKK UNNES 2026',
+  },
+  {
+    id: 'Txt8cXJB3tY',
+    title: 'Harmonies Punya Cerita | Upgrading Pengurus | UKK UNNES 2026',
+  },
+];
 ---
 
 <Base>
-  <header class="border-b border-white/10">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6">
+  <header class="border-b border-line bg-app-bg/85 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
       <a href="/" class="flex min-h-11 items-center gap-3" aria-label="UKK Unnes, beranda">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8CE73]/40 bg-[#24305D] text-[#F5F1AD]" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-accent text-white" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
             <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path>
           </svg>
         </span>
         <span class="leading-tight">
-          <span class="block font-display text-sm font-semibold tracking-[0.18em] text-[#F5F1AD]">UKK UNNES</span>
-          <span class="block text-[11px] text-[#D6E5E5]/70">Unit Kerohanian Kristen</span>
+          <span class="block font-display text-sm font-semibold tracking-[0.18em] text-ink">UKK UNNES</span>
+          <span class="block text-[11px] text-muted">Unit Kerohanian Kristen</span>
         </span>
       </a>
 
-      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-x-1 gap-y-1">
-        {
-          NAV_LINKS.map((link) => (
-            <a
-              href={link.href}
-              class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6E5E5]/85 underline-offset-4 transition hover:text-[#F5F1AD] hover:underline hover:decoration-[#D8CE73]"
-            >
-              {link.label}
-            </a>
-          ))
-        }
-        <a
-          href="/menfess/send"
-          class="btn-gold ml-2 inline-flex min-h-11 items-center px-4 py-2 text-sm font-bold"
+      <div class="flex flex-wrap items-center gap-x-1 gap-y-1">
+        <nav aria-label="Navigasi utama" class="flex flex-wrap items-center">
+          {
+            NAV_LINKS.map((link) => (
+              <a
+                href={link.href}
+                class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted underline-offset-4 transition hover:text-ink hover:underline hover:decoration-accent"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Ganti tema terang atau gelap"
+          class="ml-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line text-ink transition hover:border-accent"
         >
+          <svg class="icon-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <a href="/menfess/send" class="btn-primary ml-2 inline-flex min-h-11 items-center px-4 py-2 text-sm font-bold">
           Kirim pesan Natal
         </a>
-      </nav>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="mx-auto w-full max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28">
-      <div class="flex items-center gap-4">
-        <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
-        <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">
-          Universitas Negeri Semarang
-        </p>
+    <section class="mx-auto w-full max-w-6xl px-4 pt-16 pb-20 text-center sm:px-6 sm:pt-24 sm:pb-28">
+      <div class="flex items-center justify-center gap-4">
+        <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
+        <p class="text-xs font-semibold tracking-[0.22em] text-accent uppercase">Universitas Negeri Semarang</p>
+        <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
       </div>
 
-      <h1 class="mt-8 max-w-3xl font-display text-5xl leading-[1.05] font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-7xl">
+      <h1 class="mx-auto mt-8 max-w-3xl text-5xl leading-[1.05] font-extrabold tracking-tight text-ink [text-wrap:balance] sm:text-7xl">
         Unit Kerohanian Kristen Unnes
       </h1>
 
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[#D6E5E5]/90">
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
         UKK Unnes adalah rumah bagi mahasiswa Kristen Universitas Negeri
         Semarang untuk bertumbuh dalam iman, melayani sesama, dan menjalani
         kehidupan kampus bersama.
       </p>
 
-      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <a
-          href="/menfess/send"
-          class="btn-gold inline-flex min-h-12 items-center px-7 py-3.5 text-sm font-bold"
-        >
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+        <a href="/menfess/send" class="btn-primary inline-flex min-h-12 items-center px-7 py-3.5 text-sm font-bold">
           Kirim pesan Natal 2026
         </a>
         <a
           href="#kegiatan"
-          class="inline-flex min-h-12 items-center text-sm font-semibold text-[#D6E5E5]/85 underline-offset-4 transition hover:text-[#F5F1AD] hover:underline hover:decoration-[#D8CE73]"
+          class="inline-flex min-h-12 items-center text-sm font-semibold text-ink underline-offset-4 transition hover:text-accent-deep hover:underline hover:decoration-accent"
         >
           Lihat kegiatan kami
         </a>
       </div>
     </section>
 
-    <section id="tentang" class="border-t border-white/10">
+    <section id="tentang" class="border-t border-line">
       <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
           <div class="flex items-center gap-4">
-            <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
-            <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">Tentang kami</p>
+            <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
+            <p class="text-xs font-semibold tracking-[0.22em] text-accent uppercase">Tentang kami</p>
           </div>
-          <h2 class="mt-6 font-display text-4xl leading-tight font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-5xl">
+          <h2 class="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-ink [text-wrap:balance] sm:text-5xl">
             Wadah bagi seluruh warga Kristiani Unnes
           </h2>
-          <p class="mt-6 leading-relaxed text-[#D6E5E5]/85">
+          <p class="mt-6 leading-relaxed text-muted">
             UKK Unnes adalah Unit Kegiatan Mahasiswa yang berkedudukan di
             tingkat universitas. Di sini mahasiswa Kristen Unnes berkumpul
             untuk beribadah, belajar firman bersama, dan saling menguatkan
             selama menjalani studi.
           </p>
-          <p class="mt-4 leading-relaxed text-[#D6E5E5]/85">
+          <p class="mt-4 leading-relaxed text-muted">
             Dari ibadah rutin mingguan sampai perayaan besar seperti Natal dan
             retreat tahunan, UKK menjadi tempat pulang bagi mahasiswa Kristen
             di tengah padatnya kehidupan kampus.
           </p>
         </div>
 
-        <dl class="self-start rounded-[18px] border border-white/10 bg-[#1B244B] p-6 sm:p-8">
+        <dl class="self-start rounded-[18px] border border-line bg-surface p-6 sm:p-8">
           {
             FACTS.map((fact, index) => (
-              <div class={index === 0 ? '' : 'mt-6 border-t border-white/10 pt-6'}>
-                <dt class="text-xs font-semibold tracking-wider text-[#D8CE73] uppercase">{fact.term}</dt>
-                <dd class="mt-2 leading-relaxed text-[#D6E5E5]/90">{fact.value}</dd>
+              <div class={index === 0 ? '' : 'mt-6 border-t border-line pt-6'}>
+                <dt class="text-xs font-semibold tracking-wider text-accent uppercase">{fact.term}</dt>
+                <dd class="mt-2 leading-relaxed text-ink/90">{fact.value}</dd>
               </div>
             ))
           }
@@ -178,22 +211,22 @@ const FACTS = [
       </div>
     </section>
 
-    <section id="kegiatan" class="border-t border-white/10">
+    <section id="kegiatan" class="border-t border-line bg-app-tint">
       <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div class="flex items-center gap-4">
-          <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
-          <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">Kegiatan</p>
+          <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
+          <p class="text-xs font-semibold tracking-[0.22em] text-accent uppercase">Kegiatan</p>
         </div>
-        <h2 class="mt-6 max-w-2xl font-display text-4xl leading-tight font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-5xl">
+        <h2 class="mt-6 max-w-2xl text-4xl leading-tight font-extrabold tracking-tight text-ink [text-wrap:balance] sm:text-5xl">
           Hidup berorganisasi, bertumbuh bersama
         </h2>
 
         <div class="mt-12">
           {
             ACTIVITIES.map((activity) => (
-              <div class="grid gap-2 border-t border-white/10 py-7 last:border-b sm:grid-cols-[16rem_1fr] sm:gap-8">
-                <h3 class="text-lg font-semibold text-[#F5F1AD]">{activity.title}</h3>
-                <p class="max-w-2xl leading-relaxed text-[#D6E5E5]/80">{activity.description}</p>
+              <div class="grid gap-2 border-t border-line py-7 last:border-b sm:grid-cols-[16rem_1fr] sm:gap-8">
+                <h3 class="text-lg font-semibold text-ink">{activity.title}</h3>
+                <p class="max-w-2xl leading-relaxed text-muted">{activity.description}</p>
               </div>
             ))
           }
@@ -201,19 +234,103 @@ const FACTS = [
       </div>
     </section>
 
-    <section id="natal" class="border-t border-white/10">
+    <section id="video" class="border-t border-line">
       <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div class="rounded-[18px] border border-[#D8CE73]/25 bg-[#1B244B] p-6 sm:p-10">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <div class="flex items-center gap-4">
+              <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
+              <p class="text-xs font-semibold tracking-[0.22em] text-accent uppercase">Video pilihan</p>
+            </div>
+            <h2 class="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-ink [text-wrap:balance] sm:text-5xl">
+              Tonton dari kanal resmi kami
+            </h2>
+          </div>
+          <a
+            href="https://www.youtube.com/@ukkunnes"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center text-sm font-semibold text-accent-deep underline-offset-4 transition hover:underline"
+          >
+            Semua video di YouTube
+          </a>
+        </div>
+
+        <figure class="mx-auto mt-12 max-w-4xl">
+          <a
+            href={`https://www.youtube.com/watch?v=${FEATURED_VIDEO.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="yt-facade group relative block aspect-video overflow-hidden rounded-2xl border border-line bg-black"
+            data-video-id={FEATURED_VIDEO.id}
+            data-video-title={FEATURED_VIDEO.title}
+            aria-label={`Putar video: ${FEATURED_VIDEO.title}`}
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${FEATURED_VIDEO.id}/hqdefault.jpg`}
+              alt=""
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+            <span class="absolute inset-0 flex items-center justify-center">
+              <span class="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-white transition group-hover:scale-105">
+                <svg viewBox="0 0 24 24" class="ml-1 h-7 w-7" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </span>
+            </span>
+          </a>
+          <figcaption class="mt-4 text-center font-semibold text-ink">{FEATURED_VIDEO.title}</figcaption>
+        </figure>
+
+        <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            VIDEOS.map((video) => (
+              <figure>
+                <a
+                  href={`https://www.youtube.com/watch?v=${video.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="yt-facade group relative block aspect-video overflow-hidden rounded-xl border border-line bg-black"
+                  data-video-id={video.id}
+                  data-video-title={video.title}
+                  aria-label={`Putar video: ${video.title}`}
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                    alt=""
+                    loading="lazy"
+                    class="h-full w-full object-cover"
+                  />
+                  <span class="absolute inset-0 flex items-center justify-center">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white transition group-hover:scale-105">
+                      <svg viewBox="0 0 24 24" class="ml-0.5 h-5 w-5" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"></path>
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+                <figcaption class="mt-3 text-sm leading-relaxed font-semibold text-ink/90">{video.title}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="natal" class="border-t border-line">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div class="rounded-[18px] p-6 text-white sm:p-10" style="background-color: #4c1d95">
           <div class="flex items-center gap-4">
-            <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
-            <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">Perayaan Natal UKK Unnes 2026</p>
+            <span aria-hidden="true" class="h-px w-10 bg-white/70"></span>
+            <p class="text-xs font-semibold tracking-[0.22em] text-[#EDE9FE] uppercase">Perayaan Natal UKK Unnes 2026</p>
           </div>
 
-          <h2 class="mt-6 max-w-2xl font-display text-4xl leading-tight font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-5xl">
+          <h2 class="mt-6 max-w-2xl text-4xl leading-tight font-extrabold tracking-tight [text-wrap:balance] sm:text-5xl">
             Kirim pesanmu, kami bacakan di acara
           </h2>
 
-          <p class="mt-6 max-w-2xl leading-relaxed text-[#D6E5E5]/85">
+          <p class="mt-6 max-w-2xl leading-relaxed text-[#EDE9FE]">
             Menfess Natal adalah ruang digital untuk jemaat mengirimkan
             ucapan, doa, dan apresiasi. Setiap pesan diperiksa tim
             Multimedia, lalu pesan terpilih diundi dan ditayangkan di
@@ -221,12 +338,15 @@ const FACTS = [
           </p>
 
           <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a href="/menfess/send" class="btn-gold inline-flex min-h-12 items-center px-7 py-3.5 text-sm font-bold">
+            <a
+              href="/menfess/send"
+              class="inline-flex min-h-12 items-center rounded-[10px] bg-white px-7 py-3.5 text-sm font-bold text-[#4C1D95] transition hover:bg-[#EDE9FE]"
+            >
               Kirim pesan sekarang
             </a>
             <a
               href="/menfess/presentation"
-              class="inline-flex min-h-12 items-center text-sm font-semibold text-[#D6E5E5]/85 underline-offset-4 transition hover:text-[#F5F1AD] hover:underline hover:decoration-[#D8CE73]"
+              class="inline-flex min-h-12 items-center text-sm font-semibold text-white underline-offset-4 transition hover:underline"
             >
               Lihat layar acara
             </a>
@@ -235,16 +355,16 @@ const FACTS = [
       </div>
     </section>
 
-    <section id="media" class="border-t border-white/10">
+    <section id="media" class="border-t border-line bg-app-tint">
       <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div class="flex items-center gap-4">
-          <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
-          <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">Media sosial</p>
+          <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
+          <p class="text-xs font-semibold tracking-[0.22em] text-accent uppercase">Media sosial</p>
         </div>
-        <h2 class="mt-6 max-w-2xl font-display text-4xl leading-tight font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-5xl">
+        <h2 class="mt-6 max-w-2xl text-4xl leading-tight font-extrabold tracking-tight text-ink [text-wrap:balance] sm:text-5xl">
           Temukan kami di media sosial
         </h2>
-        <p class="mt-5 max-w-2xl leading-relaxed text-[#D6E5E5]/80">
+        <p class="mt-5 max-w-2xl leading-relaxed text-muted">
           Kabar kegiatan dan publikasi resmi UKK Unnes dibagikan melalui
           kanal-kanal berikut. Sampai jumpa di sana.
         </p>
@@ -256,15 +376,15 @@ const FACTS = [
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group grid min-h-11 items-center gap-1 border-t border-white/10 py-5 last:border-b sm:grid-cols-[12rem_1fr_auto] sm:gap-8"
+                class="group grid min-h-11 items-center gap-1 border-t border-line py-5 last:border-b sm:grid-cols-[12rem_1fr_auto] sm:gap-8"
               >
-                <span class="text-lg font-semibold text-[#F5F1AD] group-hover:underline group-hover:decoration-[#D8CE73] group-hover:underline-offset-4">
+                <span class="text-lg font-semibold text-ink group-hover:text-accent-deep group-hover:underline group-hover:decoration-accent group-hover:underline-offset-4">
                   {social.platform}
                 </span>
-                <span class="text-sm text-[#D6E5E5]/75">
-                  {social.handle} <span class="text-[#D6E5E5]/50">· {social.note}</span>
+                <span class="text-sm text-muted">
+                  {social.handle} <span class="text-muted/60">· {social.note}</span>
                 </span>
-                <span class="text-sm font-medium text-[#D8CE73]">Buka profil</span>
+                <span class="text-sm font-medium text-accent">Buka profil</span>
               </a>
             ))
           }
@@ -273,14 +393,68 @@ const FACTS = [
     </section>
   </main>
 
-  <footer class="border-t border-white/10">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-8 text-sm text-[#D6E5E5]/70 sm:px-6">
+  <footer class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-8 text-sm text-muted sm:px-6">
       <p>
-        <span class="font-display font-semibold tracking-[0.18em] text-[#D8CE73]">UKK UNNES</span>
+        <span class="font-display font-semibold tracking-[0.18em] text-ink">UKK UNNES</span>
         <span class="mx-3" aria-hidden="true">·</span>
         Unit Kerohanian Kristen Universitas Negeri Semarang
       </p>
-      <p>© {new Date().getFullYear()} UKK Unnes</p>
+      <p>
+        Dikembangkan oleh{' '}
+        <a
+          href="https://zzdree.my.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-accent-deep underline-offset-4 transition hover:underline"
+        >
+          zzdree
+        </a>{' '}
+        · © {new Date().getFullYear()} UKK Unnes
+      </p>
     </div>
   </footer>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('.yt-facade').forEach(function (facade) {
+        facade.addEventListener('click', function (event) {
+          event.preventDefault();
+          var id = facade.getAttribute('data-video-id');
+          var title = facade.getAttribute('data-video-title') || 'Video UKK Unnes';
+          var iframe = document.createElement('iframe');
+          iframe.className = 'h-full w-full';
+          iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+          iframe.title = title;
+          iframe.allow =
+            'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.allowFullscreen = true;
+          facade.replaceWith(iframe);
+        });
+      });
+    })();
+  </script>
+
+  <script is:inline>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      function syncAria() {
+        toggle.setAttribute(
+          'aria-pressed',
+          document.documentElement.dataset.theme === 'dark' ? 'true' : 'false',
+        );
+      }
+      syncAria();
+      toggle.addEventListener('click', function () {
+        var next =
+          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('ukk-theme', next);
+        } catch (e) {}
+        syncAria();
+      });
+    })();
+  </script>
 </Base>

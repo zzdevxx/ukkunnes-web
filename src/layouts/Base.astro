@@ -45,18 +45,34 @@ const STARS = [
     <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ukk-theme');
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#D8CE73] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#161F42]"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
     >
       Lewati ke konten utama
     </a>
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div
         class="absolute inset-x-0 top-0 h-[420px]"
-        style="background: radial-gradient(ellipse 90% 100% at 50% 0%, rgba(65,84,160,0.28), transparent 70%)"
+        style="background: radial-gradient(ellipse 90% 100% at 50% 0%, var(--accent-soft), transparent 70%)"
       >
       </div>
       {
@@ -68,7 +84,7 @@ const STARS = [
               top: star.top,
               width: `${star.size}px`,
               height: `${star.size}px`,
-              backgroundColor: star.gold ? '#F5F1AD' : '#D6E5E5',
+              backgroundColor: star.gold ? 'var(--accent)' : 'var(--muted)',
               '--twinkle-delay': star.delay,
               '--twinkle-duration': star.duration,
             }}

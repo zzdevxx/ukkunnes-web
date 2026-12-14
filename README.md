@@ -12,6 +12,8 @@ npm test           # test worker proxy menfess
 npm run deploy     # astro build + wrangler deploy
 ```
 
+Situs memakai palet putih-ungu dengan toggle tema terang/gelap (tersimpan di perangkat pengunjung) dan seksi video pilihan dari kanal YouTube resmi `@ukkunnes`. Footer mencantumkan kredit developer: [zzdree](https://zzdree.my.id).
+
 ## Arsitektur
 
 - Output Astro statis disajikan Worker Cloudflare (`src/worker.ts`, binding ASSETS).

@@ -1,36 +1,30 @@
-# DESIGN.md: Arah Desain UKK Unnes Web
+# DESIGN.md: Arah Desain UKK Unnes Web (v2, putih ungu)
 
 ## Pembacaan Desain
 
-Situs resmi Unit Kerohanian Kristen Universitas Negeri Semarang untuk calon anggota, warga kampus, dan jemaat acara. Bahasa visual editorial yang tenang: tinta midnight, serif seremonial secukupnya, garis emas tipis, komposisi rata kiri. Dial ENERGY 2 / RHYTHM 2 / MOTION 1. Konsisten dengan proyek Menfess (`in26-menfess`) karena keduanya satu keluarga acara.
+Situs resmi Unit Kerohanian Kristen Universitas Negeri Semarang untuk calon anggota, warga kampus, dan jemaat acara. Pemilik situs menentukan palet mengikuti logo UKK: **putih dan ungu**. Tema terang menjadi default, dengan toggle ke tema gelap ungu pekat yang tersimpan di perangkat pengunjung. Dial ENERGY 2 / RHYTHM 2 / MOTION 1. Palet ini sengaja berbeda dari proyek Menfess (midnight emas), yang tetap berjalan di jalur `/menfess` dengan identitas Natalnya sendiri.
 
-## Palet (token di `src/styles/global.css`)
+## Palet (token semantik di `src/styles/global.css`)
 
-| Token | Nilai | Peran |
-|---|---|---|
-| ink | `#101736` | Latar halaman |
-| deep | `#0C1229` | Panel brand lebih gelap |
-| panel | `#1B244B` | Permukaan kartu datar |
-| royal | `#4154A0` | Hover dan aksen sekunder |
-| periwinkle | `#7084D9` | Teks sekunder |
-| ice | `#D6E5E5` | Teks utama |
-| gold | `#D8CE73` | Aksen, garis, CTA |
-| starlight | `#F5F1AD` | Judul dan angka penting |
+Terang: latar `#FFFFFF`, tint `#F6F3FF`, permukaan `#FFFFFF`, teks `#2A1458`, redup `#5B4B8A`, aksen `#7C3AED`, aksen dalam `#5B21B6`, soft `#EDE9FE`.
+Gelap: latar `#150E2E`, permukaan `#211747`, teks `#F3EFFF`, redup `#B9A8E8`, aksen `#A78BFA`.
+
+Semua pasangan teks terukur lulus WCAG AA (redup terang 7.45:1, putih di atas aksen 5.70:1, redup gelap 8.67:1, aksen gelap 6.80:1).
 
 ## Tipografi
 
-Cinzel hanya untuk judul besar. Plus Jakarta Sans untuk semua teks UI dan body. Judul ditulis sebagai kalimat, bukan kapital semua.
+Plus Jakarta Sans untuk display dan body (display extrabold, tracking rapat). Cinzel hanya untuk wordmark UKK UNNES. Judul ditulis sebagai kalimat.
 
 ## Permukaan dan Bentuk
 
-Panel datar solid `#1B244B` dengan border 1px, radius panel 18px, tombol persegi radius 10px (`.btn-gold` untuk CTA emas). Tanpa blur kaca, tanpa gradien permukaan, tanpa bayangan besar. Latar: tinta datar dengan satu radial halus di atas dan titik bintang datar.
+Panel solid dengan border 1px ungu transparan, radius panel 18px, tombol persegi radius 10px. Tanpa blur kaca, tanpa gradien permukaan. Pita Natal memakai ungu pekat tetap `#4C1D95` di kedua tema supaya kontras teks putihnya stabil.
 
 ## Konten
 
-Hanya fakta terverifikasi. Sumber: bio Instagram resmi `@ukkunnes`, Buletin UKK (Ibadah Selasa, Komsel, kegiatan besar Natal/Retreat/Ibadah Perdana), dan press release Panitia Natal UKK Unnes 2026. Tidak ada statistik karangan, testimoni palsu, atau foto orang yang tidak jelas lisensinya. Kanal media sosial dilink langsung ke profil resmi.
+Profil, kegiatan (Ibadah Selasa, Komsel, Ibadah Perdana, Retreat tahunan, Perayaan Natal), dan media sosial diambil dari publikasi resmi UKK Unnes. Seksi video memuat embed YouTube dari kanal resmi `@ukkunnes` (video terpilih dari daftar unggahan kanal). Kredit developer `zzdree` (zzdree.my.id) tampil di footer.
 
 ## Keputusan yang Dicat dan Alasannya
 
-- Halaman satu layar dengan anchor (Tentang, Kegiatan, Natal, Media): pengunjung cukup satu guliran untuk mengenal dan terhubung.
-- CTA emas mengarah ke `/menfess/send`: integrasi utama situs ini adalah pintu masuk Menfess Natal.
-- Baris editorial untuk kegiatan dan media sosial: daftar yang bisa dipindai lebih jujur daripada grid kartu seragam.
+- Toggle terang/gelap dengan ikon matahari/bulan dan `aria-pressed`, tersimpan di `localStorage`, mengikuti preferensi sistem pada kunjungan pertama.
+- Hero rata tengah dengan satu CTA utama: pengunjung pertama langsung paham organisasi ini dan satu tindakan berikutnya (kirim pesan Natal).
+- Video tertanam memakai `youtube-nocookie` dengan `loading="lazy"` dalam wadah `aspect-video` agar halaman tidak bergeser.
