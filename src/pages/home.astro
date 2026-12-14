@@ -31,6 +31,16 @@ const ACTIVITIES = [
       'Retret bersama di luar rutinitas kampus, waktu untuk berhenti sejenak, mendekat kepada Tuhan, dan mempererat persaudaraan.',
   },
   {
+    title: 'Perayaan Paskah',
+    description:
+      'Kepanitiaan Paskah memperingati kebangkitan Kristus bersama keluarga besar UKK Unnes setiap tahunnya.',
+  },
+  {
+    title: 'Christian Leadership Training',
+    description:
+      'CLT membekali anggota dengan kepemimpinan yang berlandaskan teladan Kristus untuk pelayanan di kampus dan masyarakat.',
+  },
+  {
     title: 'Perayaan Natal',
     description:
       'Puncak perayaan akhir tahun keluarga besar UKK Unnes, termasuk Menfess Natal 2026 yang bisa diikuti dari halaman ini.',
@@ -66,9 +76,29 @@ const SOCIALS = [
 
 const FACTS = [
   { term: 'Nama lengkap', value: 'Unit Kerohanian Kristen Universitas Negeri Semarang' },
-  { term: 'Kedudukan', value: 'Unit Kegiatan Mahasiswa (UKM) tingkat universitas' },
+  { term: 'Berdiri', value: '24 September 1990' },
+  { term: 'Kedudukan', value: 'Kelengkapan non-struktur di tingkat universitas, bersifat ekstrakurikuler di bidang kerohanian Kristen' },
   { term: 'Wadah', value: 'Seluruh warga Kristiani Universitas Negeri Semarang' },
+  { term: 'Jargon', value: 'We Are Family' },
   { term: 'Sekretariat', value: 'Gedung UKM lantai 2, Universitas Negeri Semarang' },
+];
+
+const MISSION_PILLARS = [
+  {
+    title: 'Bersatu',
+    description: 'Satu di dalam Kristus, sehati sepikir, dan giat bertemu dalam ibadah.',
+    refs: 'Yohanes 17:21 · 1 Korintus 1:10 · Ibrani 10:25',
+  },
+  {
+    title: 'Melayani',
+    description: 'Roh menyala-nyala melayani Tuhan dan sesama dengan kasih.',
+    refs: 'Roma 12:11 · Galatia 5:13 · Matius 22:37-39',
+  },
+  {
+    title: 'Bersaksi',
+    description: 'Menjadi saksi Kristus lewat perbuatan baik yang memuliakan Bapa di sorga.',
+    refs: 'Kisah Para Rasul 1:8 · Matius 5:16',
+  },
 ];
 
 const FEATURED_VIDEO = {
@@ -145,7 +175,7 @@ const VIDEOS = [
   </header>
 
   <main id="main">
-    <section class="mx-auto w-full max-w-6xl px-4 pt-16 pb-20 text-center sm:px-6 sm:pt-24 sm:pb-28">
+    <section data-reveal class="mx-auto w-full max-w-6xl px-4 pt-16 pb-20 text-center sm:px-6 sm:pt-24 sm:pb-28">
       <div class="flex items-center justify-center gap-4">
         <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
         <p class="text-xs font-semibold tracking-[0.22em] text-accent uppercase">Universitas Negeri Semarang</p>
@@ -186,15 +216,18 @@ const VIDEOS = [
             Wadah bagi seluruh warga Kristiani Unnes
           </h2>
           <p class="mt-6 leading-relaxed text-muted">
-            UKK Unnes adalah Unit Kegiatan Mahasiswa yang berkedudukan di
-            tingkat universitas. Di sini mahasiswa Kristen Unnes berkumpul
-            untuk beribadah, belajar firman bersama, dan saling menguatkan
-            selama menjalani studi.
+            UKK Unnes berdiri pada 24 September 1990 sebagai kelengkapan
+            non-struktur yang bersifat ekstrakurikuler di bidang kerohanian
+            Kristen. Di sini mahasiswa Kristen Unnes berkumpul untuk
+            beribadah, belajar firman bersama, dan saling menguatkan selama
+            menjalani studi.
           </p>
           <p class="mt-4 leading-relaxed text-muted">
             Dari ibadah rutin mingguan sampai perayaan besar seperti Natal dan
             retreat tahunan, UKK menjadi tempat pulang bagi mahasiswa Kristen
-            di tengah padatnya kehidupan kampus.
+            di tengah padatnya kehidupan kampus. Warna ungu pada lambang dan
+            atribut UKK melambangkan keagungan kerajaan Allah, sedangkan putih
+            melambangkan kekudusan dan kemurnian Allah.
           </p>
         </div>
 
@@ -209,6 +242,38 @@ const VIDEOS = [
           }
         </dl>
       </div>
+
+      <div class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24" data-reveal>
+        <div class="flex items-center gap-4">
+          <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
+          <p class="text-xs font-semibold tracking-[0.22em] text-accent uppercase">Visi dan misi</p>
+        </div>
+
+        <h3 class="mt-6 font-display text-3xl font-bold text-ink sm:text-4xl">
+          Berakar, bertumbuh, dan berbuah
+        </h3>
+
+        <blockquote class="mt-6 max-w-3xl border-l-2 border-accent pl-5">
+          <p class="text-lg leading-relaxed text-ink/90">
+            Menggenapi Amanat Agung Tuhan Yesus Kristus: pergi, jadikan semua
+            bangsa murid-Ku, baptiskan mereka dalam nama Bapa, Anak, dan Roh
+            Kudus.
+          </p>
+          <cite class="mt-3 block text-sm font-medium text-muted not-italic">Matius 28:19</cite>
+        </blockquote>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-3">
+          {
+            MISSION_PILLARS.map((pillar) => (
+              <div class="rounded-[18px] border border-line bg-surface p-6">
+                <h4 class="text-lg font-bold text-accent-deep">{pillar.title}</h4>
+                <p class="mt-3 text-sm leading-relaxed text-muted">{pillar.description}</p>
+                <p class="mt-4 text-xs font-medium tracking-wide text-accent">{pillar.refs}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
     </section>
 
     <section id="kegiatan" class="border-t border-line bg-app-tint">
@@ -221,7 +286,7 @@ const VIDEOS = [
           Hidup berorganisasi, bertumbuh bersama
         </h2>
 
-        <div class="mt-12">
+        <div class="mt-12" data-reveal>
           {
             ACTIVITIES.map((activity) => (
               <div class="grid gap-2 border-t border-line py-7 last:border-b sm:grid-cols-[16rem_1fr] sm:gap-8">
@@ -256,7 +321,7 @@ const VIDEOS = [
           </a>
         </div>
 
-        <figure class="mx-auto mt-12 max-w-4xl">
+        <figure class="mx-auto mt-12 max-w-4xl" data-reveal>
           <a
             href={`https://www.youtube.com/watch?v=${FEATURED_VIDEO.id}`}
             target="_blank"
@@ -320,7 +385,7 @@ const VIDEOS = [
 
     <section id="natal" class="border-t border-line">
       <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div class="rounded-[18px] p-6 text-white sm:p-10" style="background-color: #4c1d95">
+        <div data-reveal class="rounded-[18px] p-6 text-white sm:p-10" style="background-color: #4c1d95">
           <div class="flex items-center gap-4">
             <span aria-hidden="true" class="h-px w-10 bg-white/70"></span>
             <p class="text-xs font-semibold tracking-[0.22em] text-[#EDE9FE] uppercase">Perayaan Natal UKK Unnes 2026</p>
@@ -369,7 +434,7 @@ const VIDEOS = [
           kanal-kanal berikut. Sampai jumpa di sana.
         </p>
 
-        <div class="mt-12">
+        <div class="mt-12" data-reveal>
           {
             SOCIALS.map((social) => (
               <a
@@ -414,6 +479,33 @@ const VIDEOS = [
       </p>
     </div>
   </footer>
+
+  <script is:inline>
+    (function () {
+      var revealEls = document.querySelectorAll('[data-reveal]');
+      if (revealEls.length === 0) return;
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+        return;
+      }
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
 
   <script is:inline>
     (function () {

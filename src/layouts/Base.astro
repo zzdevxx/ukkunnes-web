@@ -60,6 +60,9 @@ const STARS = [
           document.documentElement.dataset.theme = 'light';
         }
       })();
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-armed');
+      }
     </script>
   </head>
   <body>

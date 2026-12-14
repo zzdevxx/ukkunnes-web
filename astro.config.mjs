@@ -5,6 +5,9 @@ import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   site: 'https://ukkunnes.my.id',
+  redirects: {
+    '/': { status: 301, destination: '/home/' },
+  },
   output: 'static',
   adapter: cloudflare(),
   vite: {
