@@ -1,4 +1,4 @@
-# UKK Unnes Web
+# UKK UNNES Web
 
 Situs resmi Unit Kerohanian Kristen Universitas Negeri Semarang di `https://ukkunnes.my.id`. Landing page statis (Astro + Cloudflare Worker) yang juga menjadi rumah untuk Menfess Natal di `/menfess`.
 
@@ -22,6 +22,6 @@ Situs memakai palet indigo-putih dari logo resmi UKK dengan toggle tema terang/g
 
 ## Sumber konten
 
-Nama, kedudukan sebagai UKM tingkat universitas, sekretariat Gedung UKM lantai 2, kegiatan rutin (Ibadah Selasa, Komsel), kegiatan besar (Ibadah Perdana, Retreat, Perayaan Natal), dan kanal resmi (Instagram `@ukkunnes`, TikTok `@ukk_unnes`, YouTube `UKK UNNES OFFICIAL`, Facebook Group `UKK UNNES OFFICIAL`) diambil dari publikasi resmi UKK Unnes pada Desember 2026.
+Nama, kedudukan sebagai UKM tingkat universitas, sekretariat Gedung UKM lantai 2, kegiatan rutin (Ibadah Selasa, Komsel), kegiatan besar (Ibadah Perdana, Retreat, Perayaan Natal), dan kanal resmi (Instagram `@ukkunnes`, TikTok `@ukk_unnes`, YouTube `UKK UNNES OFFICIAL`, Facebook Group `UKK UNNES OFFICIAL`) diambil dari publikasi resmi UKK UNNES pada Desember 2026.
 
 Lihat `DESIGN.md` untuk arah desain dan `anti-slop/` untuk catatan audit desain.

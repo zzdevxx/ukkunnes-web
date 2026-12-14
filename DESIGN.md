@@ -1,8 +1,8 @@
-# DESIGN.md: Arah Desain UKK Unnes Web (v4, palet logo)
+# DESIGN.md: Arah Desain UKK UNNES Web (v4, palet logo)
 
 ## Pembacaan Desain
 
-Reading this as: situs resmi unit kerohanian kampus untuk calon anggota, warga kampus, dan jemaat acara, dengan bahasa editorial yang tenang dan reverential dari ungu indigo logo UKK, dial **ENERGY 2 / RHYTHM 2 / MOTION 1**.
+Reading this as: situs resmi unit kerohanian kampus untuk calon anggota, warga kampus, dan jemaat acara, dengan bahasa editorial yang tenang dan reverential dari ungu indigo logo UKK, dial **ENERGY 2 / RHYTHM 2 / MOTION 2**.
 
 Situs resmi Unit Kerohanian Kristen Universitas Negeri Semarang. Halaman utama hidup di `/home` (root me-redirect permanen, sama seperti pola zzdree.my.id). Palet diturunkan langsung dari logo resmi UKK (`public/ukk-logo.png`, sumber `D:\ANDREAS\UKK.png`): **indigo `#252958` dan putih**. AD/ART Pasal 17 menjelaskan maknanya: ungu melambangkan keagungan kerajaan Allah, putih melambangkan kekudusan dan kemurnian Allah. Karena logo hanya punya satu hue, skala dibuat monokromatik di sekitarnya, bukan pelangi aksen.
 
@@ -28,11 +28,15 @@ Plus Jakarta Sans untuk display dan body (display extrabold, tracking rapat). Ci
 
 ## Gerak
 
-Reveal sekali per seksi saat terlihat (IntersectionObserver, transisi 0.6 detik, translate 14px) dan hover singkat pada tombol. Tidak ada animasi berulang. Semua dimatikan pada `prefers-reduced-motion`.
+Reveal sekali per seksi saat terlihat (IntersectionObserver, transisi 0.6 detik, translate 14px), dengan jeda bertahap 70 sampai 270 ms pada judul hero, kartu misi, dan thumbnail video agar urutan baca terasa. Hover singkat pada tombol, tautan nav (garis bawah yang tumbuh), baris media sosial, dan thumbnail video (zoom 3 persen). Progress bar tipis di atas halaman menunjukkan posisi baca, diperbarui lewat requestAnimationFrame dengan listener pasif. Semua transform dan transisi dimatikan pada `prefers-reduced-motion`. Tidak ada animasi berulang.
+
+## Kapitalisasi nama
+
+Nama unit ditulis `UKK UNNES`, selalu kapital penuh, atau lengkapnya `Universitas Negeri Semarang`. Tidak pernah `Unnes` atau `unnes` di teks tampilan. Domain dan handle resmi tetap huruf kecil (`ukkunnes.my.id`, `@ukkunnes`).
 
 ## Konten
 
-Profil, visi, misi (Bersatu, Melayani, Bersaksi), tujuan, lambang, dan kepanitiaan diambil dari Anggaran Dasar/Anggaran Rumah Tangga UKK Unnes (disahkan 28 Februari 2026). Kegiatan rutin (Ibadah Selasa, Komsel) dari buletin resmi. Media sosial dan video tertanam dari kanal resmi `@ukkunnes`. Kredit developer `zzdree` (zzdree.my.id) tampil di footer. Logo resmi dari pemilik dipasang di header dan dipakai sebagai favicon serta apple-touch-icon.
+Profil, visi, misi (Bersatu, Melayani, Bersaksi), tujuan, lambang, dan kepanitiaan diambil dari Anggaran Dasar/Anggaran Rumah Tangga UKK UNNES (disahkan 28 Februari 2026). Kegiatan rutin (Ibadah Selasa, Komsel) dari buletin resmi. Media sosial dan video tertanam dari kanal resmi `@ukkunnes`. Kredit developer `zzdree` (zzdree.my.id) tampil di footer. Logo resmi dari pemilik dipasang di header dan dipakai sebagai favicon serta apple-touch-icon.
 
 ## Keputusan yang Dicatat dan Alasannya
 

@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = 'UKK Unnes: Unit Kerohanian Kristen Universitas Negeri Semarang',
-  description = 'UKK Unnes adalah UKM tingkat universitas dan wadah bagi seluruh warga Kristiani Universitas Negeri Semarang. Kegiatan rutin, retreat, dan Perayaan Natal UKK Unnes 2026.',
+  title = 'UKK UNNES: Unit Kerohanian Kristen Universitas Negeri Semarang',
+  description = 'UKK UNNES adalah UKM tingkat universitas dan wadah bagi seluruh warga Kristiani Universitas Negeri Semarang. Kegiatan rutin, retreat, dan Perayaan Natal UKK UNNES 2026.',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -26,9 +26,9 @@ const logoURL = new URL('/ukk-logo.png', Astro.site);
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="UKK Unnes" />
+    <meta property="og:site_name" content="UKK UNNES" />
     <meta property="og:image" content={logoURL} />
-    <meta property="og:image:alt" content="Lambang UKK Unnes" />
+    <meta property="og:image:alt" content="Lambang UKK UNNES" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -47,7 +47,8 @@ const logoURL = new URL('/ukk-logo.png', Astro.site);
                 ? 'dark'
                 : 'light';
           document.documentElement.dataset.theme = theme;
-        } catch (e) {
+        } catch (error) {
+          console.warn('ukk: preferensi tema tidak terbaca', error);
           document.documentElement.dataset.theme = 'light';
         }
       })();

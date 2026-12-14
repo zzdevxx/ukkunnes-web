@@ -8,7 +8,7 @@
 @import "tailwindcss";
 
 /*
- * UKK Unnes palette, taken from the official logo: indigo #252958 and white.
+ * UKK UNNES palette, taken from the official logo: indigo #252958 and white.
  * The logo has one hue, so the scale is monochromatic around it. Semantic
  * tokens flip with [data-theme]; components only reference the names.
  */
@@ -74,6 +74,17 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
 body {
   background-color: var(--bg);
   color: var(--ink);
@@ -109,6 +120,46 @@ body {
   }
 }
 
+/* Nav underline slides in on hover and keyboard focus. */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.45rem;
+  left: 0.75rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Scroll progress: orientation on a long page, no layout cost. */
+#scroll-progress {
+  transition: transform 0.12s linear;
+}
+
+#theme-toggle svg {
+  transition: transform 0.25s ease;
+}
+
+#theme-toggle:hover svg {
+  transform: rotate(-12deg) scale(1.05);
+}
+
+#theme-toggle:active svg {
+  transform: rotate(-24deg) scale(0.92);
+}
+
 /* Primary action: flat indigo rectangle with one restrained glow. */
 .btn-primary {
   background-color: var(--accent);
@@ -124,7 +175,7 @@ body {
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
   filter: brightness(0.97);
 }
 
@@ -158,6 +209,7 @@ body {
     transition:
       opacity 0.6s ease,
       transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
   }
 
   html.reveal-armed [data-reveal].is-visible {
@@ -172,7 +224,22 @@ body {
   }
 
   body,
-  .btn-primary {
+  .btn-primary,
+  #scroll-progress,
+  #theme-toggle svg,
+  .nav-link::after {
     transition: none !important;
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .btn-primary:active:not(:disabled),
+  #theme-toggle:hover svg,
+  #theme-toggle:active svg {
+    transform: none;
+  }
+
+  .yt-facade img,
+  .yt-facade .group-hover\:scale-105 {
+    transform: none !important;
   }
 }

@@ -13,7 +13,7 @@ const ACTIVITIES = [
   {
     title: 'Ibadah Selasa',
     description:
-      'Ibadah rutin mingguan UKK Unnes, ruang bagi mahasiswa Kristen untuk beribadah bersama di tengah pekan perkuliahan.',
+      'Ibadah rutin mingguan UKK UNNES, ruang bagi mahasiswa Kristen untuk beribadah bersama di tengah pekan perkuliahan.',
   },
   {
     title: 'Komsel',
@@ -33,7 +33,7 @@ const ACTIVITIES = [
   {
     title: 'Perayaan Paskah',
     description:
-      'Kepanitiaan Paskah memperingati kebangkitan Kristus bersama keluarga besar UKK Unnes setiap tahunnya.',
+      'Kepanitiaan Paskah memperingati kebangkitan Kristus bersama keluarga besar UKK UNNES setiap tahunnya.',
   },
   {
     title: 'Christian Leadership Training',
@@ -43,7 +43,7 @@ const ACTIVITIES = [
   {
     title: 'Perayaan Natal',
     description:
-      'Puncak perayaan akhir tahun keluarga besar UKK Unnes, termasuk Menfess Natal 2026 yang bisa diikuti dari halaman ini.',
+      'Puncak perayaan akhir tahun keluarga besar UKK UNNES, termasuk Menfess Natal 2026 yang bisa diikuti dari halaman ini.',
   },
 ];
 
@@ -123,9 +123,11 @@ const VIDEOS = [
 ---
 
 <Base>
-  <header class="border-b border-line bg-app-bg/85 backdrop-blur-sm">
+  <div id="scroll-progress" aria-hidden="true" class="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-accent"></div>
+
+  <header class="border-b border-line bg-app-bg/80 backdrop-blur-md lg:sticky lg:top-0 lg:z-40">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6">
-      <a href="/" class="flex min-h-11 items-center gap-3" aria-label="UKK Unnes, beranda">
+      <a href="/" class="flex min-h-11 items-center gap-3" aria-label="UKK UNNES, beranda">
         <img
           src="/ukk-logo.png"
           alt=""
@@ -148,7 +150,7 @@ const VIDEOS = [
             NAV_LINKS.map((link) => (
               <a
                 href={link.href}
-                class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted underline-offset-4 transition hover:text-ink hover:underline hover:decoration-accent"
+                class="nav-link inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted transition hover:text-ink"
               >
                 {link.label}
               </a>
@@ -186,24 +188,28 @@ const VIDEOS = [
   </header>
 
   <main id="main">
-    <section data-reveal class="mx-auto w-full max-w-6xl px-4 pt-16 pb-20 text-center sm:px-6 sm:pt-24 sm:pb-28">
-      <div class="flex items-center justify-center gap-4">
+    <section class="mx-auto w-full max-w-6xl px-4 pt-16 pb-20 text-center sm:px-6 sm:pt-24 sm:pb-28">
+      <div class="flex items-center justify-center gap-4" data-reveal>
         <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
         <p class="text-xs font-semibold tracking-[0.22em] text-accent uppercase">Universitas Negeri Semarang</p>
         <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
       </div>
 
-      <h1 class="mx-auto mt-8 max-w-3xl text-5xl leading-[1.05] font-extrabold tracking-tight text-ink [text-wrap:balance] sm:text-7xl">
-        Unit Kerohanian Kristen Unnes
+      <h1
+        class="mx-auto mt-8 max-w-3xl text-5xl leading-[1.05] font-extrabold tracking-tight text-ink [text-wrap:balance] sm:text-7xl"
+        data-reveal
+        style="--reveal-delay: 90ms"
+      >
+        Unit Kerohanian Kristen UNNES
       </h1>
 
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-        UKK Unnes adalah rumah bagi mahasiswa Kristen Universitas Negeri
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted" data-reveal style="--reveal-delay: 180ms">
+        UKK UNNES adalah rumah bagi mahasiswa Kristen Universitas Negeri
         Semarang untuk bertumbuh dalam iman, melayani sesama, dan menjalani
         kehidupan kampus bersama.
       </p>
 
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4" data-reveal style="--reveal-delay: 270ms">
         <a href="/menfess/send" class="btn-primary inline-flex min-h-12 items-center px-7 py-3.5 text-sm font-bold">
           Kirim pesan Natal 2026
         </a>
@@ -218,18 +224,18 @@ const VIDEOS = [
 
     <section id="tentang" class="border-t border-line">
       <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-        <div>
+        <div data-reveal>
           <div class="flex items-center gap-4">
             <span aria-hidden="true" class="h-px w-10 bg-accent"></span>
             <p class="text-xs font-semibold tracking-[0.22em] text-accent uppercase">Tentang kami</p>
           </div>
           <h2 class="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-ink [text-wrap:balance] sm:text-5xl">
-            Wadah bagi seluruh warga Kristiani Unnes
+            Wadah bagi seluruh warga Kristiani UNNES
           </h2>
           <p class="mt-6 leading-relaxed text-muted">
-            UKK Unnes berdiri pada 24 September 1990 sebagai kelengkapan
+            UKK UNNES berdiri pada 24 September 1990 sebagai kelengkapan
             non-struktur yang bersifat ekstrakurikuler di bidang kerohanian
-            Kristen. Di sini mahasiswa Kristen Unnes berkumpul untuk
+            Kristen. Di sini mahasiswa Kristen UNNES berkumpul untuk
             beribadah, belajar firman bersama, dan saling menguatkan selama
             menjalani studi.
           </p>
@@ -242,7 +248,7 @@ const VIDEOS = [
           </p>
         </div>
 
-        <dl class="self-start rounded-[18px] border border-line bg-surface p-6 sm:p-8">
+        <dl class="self-start rounded-[18px] border border-line bg-surface p-6 sm:p-8" data-reveal style="--reveal-delay: 120ms">
           {
             FACTS.map((fact, index) => (
               <div class={index === 0 ? '' : 'mt-6 border-t border-line pt-6'}>
@@ -275,8 +281,12 @@ const VIDEOS = [
 
         <div class="mt-10 grid gap-4 sm:grid-cols-3">
           {
-            MISSION_PILLARS.map((pillar) => (
-              <div class="rounded-[18px] border border-line bg-surface p-6">
+            MISSION_PILLARS.map((pillar, index) => (
+              <div
+                class="rounded-[18px] border border-line bg-surface p-6"
+                data-reveal
+                style={`--reveal-delay: ${180 + index * 70}ms`}
+              >
                 <h4 class="text-lg font-bold text-accent-deep">{pillar.title}</h4>
                 <p class="mt-3 text-sm leading-relaxed text-muted">{pillar.description}</p>
                 <p class="mt-4 text-xs font-medium tracking-wide text-accent">{pillar.refs}</p>
@@ -337,7 +347,7 @@ const VIDEOS = [
             href={`https://www.youtube.com/watch?v=${FEATURED_VIDEO.id}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="yt-facade group relative block aspect-video overflow-hidden rounded-2xl border border-line bg-black"
+            class="yt-facade group relative block aspect-video overflow-hidden rounded-2xl border border-line bg-black transition-colors hover:border-accent"
             data-video-id={FEATURED_VIDEO.id}
             data-video-title={FEATURED_VIDEO.title}
             aria-label={`Putar video: ${FEATURED_VIDEO.title}`}
@@ -346,7 +356,7 @@ const VIDEOS = [
               src={`https://i.ytimg.com/vi/${FEATURED_VIDEO.id}/hqdefault.jpg`}
               alt=""
               loading="lazy"
-              class="h-full w-full object-cover"
+              class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
             <span class="absolute inset-0 flex items-center justify-center">
               <span class="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent transition group-hover:scale-105">
@@ -361,13 +371,13 @@ const VIDEOS = [
 
         <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {
-            VIDEOS.map((video) => (
-              <figure>
+            VIDEOS.map((video, index) => (
+              <figure data-reveal style={`--reveal-delay: ${index * 70}ms`}>
                 <a
                   href={`https://www.youtube.com/watch?v=${video.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="yt-facade group relative block aspect-video overflow-hidden rounded-xl border border-line bg-black"
+                  class="yt-facade group relative block aspect-video overflow-hidden rounded-xl border border-line bg-black transition-colors hover:border-accent"
                   data-video-id={video.id}
                   data-video-title={video.title}
                   aria-label={`Putar video: ${video.title}`}
@@ -376,7 +386,7 @@ const VIDEOS = [
                     src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
                     alt=""
                     loading="lazy"
-                    class="h-full w-full object-cover"
+                    class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   <span class="absolute inset-0 flex items-center justify-center">
                     <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-on-accent transition group-hover:scale-105">
@@ -399,7 +409,7 @@ const VIDEOS = [
         <div data-reveal class="rounded-[18px] bg-brand p-6 text-white sm:p-10">
           <div class="flex items-center gap-4">
             <span aria-hidden="true" class="h-px w-10 bg-white/70"></span>
-            <p class="text-xs font-semibold tracking-[0.22em] text-white/80 uppercase">Perayaan Natal UKK Unnes 2026</p>
+            <p class="text-xs font-semibold tracking-[0.22em] text-white/80 uppercase">Perayaan Natal UKK UNNES 2026</p>
           </div>
 
           <h2 class="mt-6 max-w-2xl text-4xl leading-tight font-extrabold tracking-tight [text-wrap:balance] sm:text-5xl">
@@ -441,7 +451,7 @@ const VIDEOS = [
           Temukan kami di media sosial
         </h2>
         <p class="mt-5 max-w-2xl leading-relaxed text-muted">
-          Kabar kegiatan dan publikasi resmi UKK Unnes dibagikan melalui
+          Kabar kegiatan dan publikasi resmi UKK UNNES dibagikan melalui
           kanal-kanal berikut. Sampai jumpa di sana.
         </p>
 
@@ -452,9 +462,9 @@ const VIDEOS = [
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group grid min-h-11 items-center gap-1 border-t border-line py-5 last:border-b sm:grid-cols-[12rem_1fr_auto] sm:gap-8"
+                class="group grid min-h-11 items-center gap-1 border-t border-line py-5 transition-colors last:border-b hover:bg-surface sm:grid-cols-[12rem_1fr_auto] sm:gap-8"
               >
-                <span class="text-lg font-semibold text-ink group-hover:text-accent-deep group-hover:underline group-hover:decoration-accent group-hover:underline-offset-4">
+                <span class="text-lg font-semibold text-ink transition-transform group-hover:translate-x-1 group-hover:text-accent-deep group-hover:underline group-hover:decoration-accent group-hover:underline-offset-4">
                   {social.platform}
                 </span>
                 <span class="text-sm text-muted">
@@ -486,7 +496,7 @@ const VIDEOS = [
         >
           zzdree
         </a>{' '}
-        · © {new Date().getFullYear()} UKK Unnes
+        · © {new Date().getFullYear()} UKK UNNES
       </p>
     </div>
   </footer>
@@ -515,6 +525,19 @@ const VIDEOS = [
       revealEls.forEach(function (el) {
         observer.observe(el);
       });
+      // Guarantee above-the-fold content animates in even if the observer
+      // callback is delayed by an instant scroll during load.
+      var initialVh = window.innerHeight;
+      revealEls.forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.top < initialVh && rect.bottom > 0) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              el.classList.add('is-visible');
+            });
+          });
+        }
+      });
     })();
   </script>
 
@@ -524,7 +547,7 @@ const VIDEOS = [
         facade.addEventListener('click', function (event) {
           event.preventDefault();
           var id = facade.getAttribute('data-video-id');
-          var title = facade.getAttribute('data-video-title') || 'Video UKK Unnes';
+          var title = facade.getAttribute('data-video-title') || 'Video UKK UNNES';
           var iframe = document.createElement('iframe');
           iframe.className = 'h-full w-full';
           iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
@@ -555,9 +578,37 @@ const VIDEOS = [
         document.documentElement.dataset.theme = next;
         try {
           localStorage.setItem('ukk-theme', next);
-        } catch (e) {}
+        } catch (error) {
+          console.warn('ukk: preferensi tema tidak dapat disimpan', error);
+        }
         syncAria();
       });
+    })();
+  </script>
+
+  <script is:inline>
+    (function () {
+      var bar = document.getElementById('scroll-progress');
+      if (!bar) return;
+      var ticking = false;
+      function update() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = max > 0 ? window.scrollY / max : 0;
+        bar.style.transform = 'scaleX(' + Math.min(Math.max(ratio, 0), 1) + ')';
+        ticking = false;
+      }
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        },
+        { passive: true },
+      );
+      window.addEventListener('resize', update, { passive: true });
+      update();
     })();
   </script>
 </Base>
