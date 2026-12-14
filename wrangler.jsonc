@@ -1,0 +1,29 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "ukkunnes-web",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-11-10",
+	"routes": [
+		{
+			"pattern": "ukkunnes.my.id",
+			"custom_domain": true
+		}
+	],
+	"services": [
+		{
+			"binding": "MENFESS",
+			"service": "in26-menfess"
+		}
+	],
+	"assets": {
+		"directory": "./dist/client",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/menfess",
+			"/menfess/*"
+		]
+	},
+	"observability": {
+		"enabled": true
+	}
+}

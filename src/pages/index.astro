@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+
+const NAV_LINKS = [
+  { label: 'Tentang', href: '#tentang' },
+  { label: 'Kegiatan', href: '#kegiatan' },
+  { label: 'Natal 2026', href: '#natal' },
+  { label: 'Media sosial', href: '#media' },
+];
+
+const ACTIVITIES = [
+  {
+    title: 'Ibadah Selasa',
+    description:
+      'Ibadah rutin mingguan UKK Unnes, ruang bagi mahasiswa Kristen untuk beribadah bersama di tengah pekan perkuliahan.',
+  },
+  {
+    title: 'Komsel',
+    description:
+      'Kelompok sel kecil untuk bertumbuh bersama, saling menguatkan, dan membagikan pergumulan dalam lingkup yang lebih dekat.',
+  },
+  {
+    title: 'Ibadah Perdana',
+    description:
+      'Ibadah pembuka awal periode kepengurusan, menjadi momen serah terima dan peneguhan pelayan baru.',
+  },
+  {
+    title: 'Retreat tahunan',
+    description:
+      'Retret bersama di luar rutinitas kampus, waktu untuk berhenti sejenak, mendekat kepada Tuhan, dan mempererat persaudaraan.',
+  },
+  {
+    title: 'Perayaan Natal',
+    description:
+      'Puncak perayaan akhir tahun keluarga besar UKK Unnes, termasuk Menfess Natal 2026 yang bisa diikuti dari halaman ini.',
+  },
+];
+
+const SOCIALS = [
+  {
+    platform: 'Instagram',
+    handle: '@ukkunnes',
+    url: 'https://www.instagram.com/ukkunnes/',
+    note: 'Kabar kegiatan dan publikasi resmi',
+  },
+  {
+    platform: 'TikTok',
+    handle: '@ukk_unnes',
+    url: 'https://www.tiktok.com/@ukk_unnes',
+    note: 'Cuplikan momen dan kesaksian singkat',
+  },
+  {
+    platform: 'YouTube',
+    handle: 'UKK UNNES OFFICIAL',
+    url: 'https://www.youtube.com/@UKKUNNESOFFICIAL',
+    note: 'Rekaman acara dan after movie',
+  },
+  {
+    platform: 'Facebook Group',
+    handle: 'UKK UNNES OFFICIAL',
+    url: 'https://www.facebook.com/groups/ukkunnesofficial/',
+    note: 'Grup resmi untuk berbagi informasi dan pertanyaan',
+  },
+];
+
+const FACTS = [
+  { term: 'Nama lengkap', value: 'Unit Kerohanian Kristen Universitas Negeri Semarang' },
+  { term: 'Kedudukan', value: 'Unit Kegiatan Mahasiswa (UKM) tingkat universitas' },
+  { term: 'Wadah', value: 'Seluruh warga Kristiani Universitas Negeri Semarang' },
+  { term: 'Sekretariat', value: 'Gedung UKM lantai 2, Universitas Negeri Semarang' },
+];
+---
+
+<Base>
+  <header class="border-b border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6">
+      <a href="/" class="flex min-h-11 items-center gap-3" aria-label="UKK Unnes, beranda">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8CE73]/40 bg-[#24305D] text-[#F5F1AD]" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-display text-sm font-semibold tracking-[0.18em] text-[#F5F1AD]">UKK UNNES</span>
+          <span class="block text-[11px] text-[#D6E5E5]/70">Unit Kerohanian Kristen</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-x-1 gap-y-1">
+        {
+          NAV_LINKS.map((link) => (
+            <a
+              href={link.href}
+              class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6E5E5]/85 underline-offset-4 transition hover:text-[#F5F1AD] hover:underline hover:decoration-[#D8CE73]"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+        <a
+          href="/menfess/send"
+          class="btn-gold ml-2 inline-flex min-h-11 items-center px-4 py-2 text-sm font-bold"
+        >
+          Kirim pesan Natal
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="mx-auto w-full max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28">
+      <div class="flex items-center gap-4">
+        <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
+        <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">
+          Universitas Negeri Semarang
+        </p>
+      </div>
+
+      <h1 class="mt-8 max-w-3xl font-display text-5xl leading-[1.05] font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-7xl">
+        Unit Kerohanian Kristen Unnes
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[#D6E5E5]/90">
+        UKK Unnes adalah rumah bagi mahasiswa Kristen Universitas Negeri
+        Semarang untuk bertumbuh dalam iman, melayani sesama, dan menjalani
+        kehidupan kampus bersama.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a
+          href="/menfess/send"
+          class="btn-gold inline-flex min-h-12 items-center px-7 py-3.5 text-sm font-bold"
+        >
+          Kirim pesan Natal 2026
+        </a>
+        <a
+          href="#kegiatan"
+          class="inline-flex min-h-12 items-center text-sm font-semibold text-[#D6E5E5]/85 underline-offset-4 transition hover:text-[#F5F1AD] hover:underline hover:decoration-[#D8CE73]"
+        >
+          Lihat kegiatan kami
+        </a>
+      </div>
+    </section>
+
+    <section id="tentang" class="border-t border-white/10">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div>
+          <div class="flex items-center gap-4">
+            <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
+            <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">Tentang kami</p>
+          </div>
+          <h2 class="mt-6 font-display text-4xl leading-tight font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-5xl">
+            Wadah bagi seluruh warga Kristiani Unnes
+          </h2>
+          <p class="mt-6 leading-relaxed text-[#D6E5E5]/85">
+            UKK Unnes adalah Unit Kegiatan Mahasiswa yang berkedudukan di
+            tingkat universitas. Di sini mahasiswa Kristen Unnes berkumpul
+            untuk beribadah, belajar firman bersama, dan saling menguatkan
+            selama menjalani studi.
+          </p>
+          <p class="mt-4 leading-relaxed text-[#D6E5E5]/85">
+            Dari ibadah rutin mingguan sampai perayaan besar seperti Natal dan
+            retreat tahunan, UKK menjadi tempat pulang bagi mahasiswa Kristen
+            di tengah padatnya kehidupan kampus.
+          </p>
+        </div>
+
+        <dl class="self-start rounded-[18px] border border-white/10 bg-[#1B244B] p-6 sm:p-8">
+          {
+            FACTS.map((fact, index) => (
+              <div class={index === 0 ? '' : 'mt-6 border-t border-white/10 pt-6'}>
+                <dt class="text-xs font-semibold tracking-wider text-[#D8CE73] uppercase">{fact.term}</dt>
+                <dd class="mt-2 leading-relaxed text-[#D6E5E5]/90">{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section id="kegiatan" class="border-t border-white/10">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div class="flex items-center gap-4">
+          <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
+          <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">Kegiatan</p>
+        </div>
+        <h2 class="mt-6 max-w-2xl font-display text-4xl leading-tight font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-5xl">
+          Hidup berorganisasi, bertumbuh bersama
+        </h2>
+
+        <div class="mt-12">
+          {
+            ACTIVITIES.map((activity) => (
+              <div class="grid gap-2 border-t border-white/10 py-7 last:border-b sm:grid-cols-[16rem_1fr] sm:gap-8">
+                <h3 class="text-lg font-semibold text-[#F5F1AD]">{activity.title}</h3>
+                <p class="max-w-2xl leading-relaxed text-[#D6E5E5]/80">{activity.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="natal" class="border-t border-white/10">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div class="rounded-[18px] border border-[#D8CE73]/25 bg-[#1B244B] p-6 sm:p-10">
+          <div class="flex items-center gap-4">
+            <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
+            <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">Perayaan Natal UKK Unnes 2026</p>
+          </div>
+
+          <h2 class="mt-6 max-w-2xl font-display text-4xl leading-tight font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-5xl">
+            Kirim pesanmu, kami bacakan di acara
+          </h2>
+
+          <p class="mt-6 max-w-2xl leading-relaxed text-[#D6E5E5]/85">
+            Menfess Natal adalah ruang digital untuk jemaat mengirimkan
+            ucapan, doa, dan apresiasi. Setiap pesan diperiksa tim
+            Multimedia, lalu pesan terpilih diundi dan ditayangkan di
+            videotron saat perayaan berlangsung.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href="/menfess/send" class="btn-gold inline-flex min-h-12 items-center px-7 py-3.5 text-sm font-bold">
+              Kirim pesan sekarang
+            </a>
+            <a
+              href="/menfess/presentation"
+              class="inline-flex min-h-12 items-center text-sm font-semibold text-[#D6E5E5]/85 underline-offset-4 transition hover:text-[#F5F1AD] hover:underline hover:decoration-[#D8CE73]"
+            >
+              Lihat layar acara
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="media" class="border-t border-white/10">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div class="flex items-center gap-4">
+          <span aria-hidden="true" class="h-px w-10 bg-[#D8CE73]"></span>
+          <p class="text-xs font-semibold tracking-[0.22em] text-[#D8CE73] uppercase">Media sosial</p>
+        </div>
+        <h2 class="mt-6 max-w-2xl font-display text-4xl leading-tight font-bold text-[#F5F1AD] [text-wrap:balance] sm:text-5xl">
+          Temukan kami di media sosial
+        </h2>
+        <p class="mt-5 max-w-2xl leading-relaxed text-[#D6E5E5]/80">
+          Kabar kegiatan dan publikasi resmi UKK Unnes dibagikan melalui
+          kanal-kanal berikut. Sampai jumpa di sana.
+        </p>
+
+        <div class="mt-12">
+          {
+            SOCIALS.map((social) => (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group grid min-h-11 items-center gap-1 border-t border-white/10 py-5 last:border-b sm:grid-cols-[12rem_1fr_auto] sm:gap-8"
+              >
+                <span class="text-lg font-semibold text-[#F5F1AD] group-hover:underline group-hover:decoration-[#D8CE73] group-hover:underline-offset-4">
+                  {social.platform}
+                </span>
+                <span class="text-sm text-[#D6E5E5]/75">
+                  {social.handle} <span class="text-[#D6E5E5]/50">· {social.note}</span>
+                </span>
+                <span class="text-sm font-medium text-[#D8CE73]">Buka profil</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-8 text-sm text-[#D6E5E5]/70 sm:px-6">
+      <p>
+        <span class="font-display font-semibold tracking-[0.18em] text-[#D8CE73]">UKK UNNES</span>
+        <span class="mx-3" aria-hidden="true">·</span>
+        Unit Kerohanian Kristen Universitas Negeri Semarang
+      </p>
+      <p>© {new Date().getFullYear()} UKK Unnes</p>
+    </div>
+  </footer>
+</Base>

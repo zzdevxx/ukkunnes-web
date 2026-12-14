@@ -1,0 +1,107 @@
+@import "@fontsource/cinzel/600.css";
+@import "@fontsource/cinzel/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #101736;
+  --color-deep: #0c1229;
+  --color-panel: #1b244b;
+  --color-royal: #4154a0;
+  --color-periwinkle: #7084d9;
+  --color-ice: #d6e5e5;
+  --color-gold: #d8ce73;
+  --color-starlight: #f5f1ad;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #101736;
+  color: #d6e5e5;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(216, 206, 115, 0.35);
+  color: #f5f1ad;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select,
+  a[href],
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible:not(input):not(textarea):not(select) {
+    outline: 2px solid #d8ce73;
+    outline-offset: 2px;
+  }
+}
+
+/* Primary action: flat gold rectangle, one radius system-wide. */
+.btn-gold {
+  background: #d8ce73;
+  color: #161f42;
+  border-radius: 10px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.97);
+}
+
+.btn-gold:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-twinkle {
+    animation: none !important;
+  }
+}

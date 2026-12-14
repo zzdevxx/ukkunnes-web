@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'UKK Unnes: Unit Kerohanian Kristen Universitas Negeri Semarang',
+  description = 'UKK Unnes adalah UKM tingkat universitas dan wadah bagi seluruh warga Kristiani Universitas Negeri Semarang. Kegiatan rutin, retreat, dan Perayaan Natal UKK Unnes 2026.',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const STARS = [
+  { left: '6%', top: '12%', size: 2, delay: '0s', duration: '4.2s' },
+  { left: '14%', top: '28%', size: 3, delay: '1.1s', duration: '5s', gold: true },
+  { left: '31%', top: '21%', size: 2, delay: '0.7s', duration: '4.6s' },
+  { left: '54%', top: '8%', size: 2, delay: '0.3s', duration: '4.4s' },
+  { left: '65%', top: '19%', size: 3, delay: '2.7s', duration: '4.8s', gold: true },
+  { left: '84%', top: '25%', size: 2, delay: '0.9s', duration: '5.1s' },
+  { left: '92%', top: '14%', size: 2, delay: '2.1s', duration: '4.1s', gold: true },
+  { left: '26%', top: '68%', size: 2, delay: '0.4s', duration: '5.4s', gold: true },
+  { left: '71%', top: '62%', size: 2, delay: '1.2s', duration: '3.7s' },
+  { left: '18%', top: '86%', size: 2, delay: '2.2s', duration: '4.5s' },
+  { left: '80%', top: '88%', size: 3, delay: '0.8s', duration: '5.3s' },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="UKK Unnes" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#D8CE73] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#161F42]"
+    >
+      Lewati ke konten utama
+    </a>
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div
+        class="absolute inset-x-0 top-0 h-[420px]"
+        style="background: radial-gradient(ellipse 90% 100% at 50% 0%, rgba(65,84,160,0.28), transparent 70%)"
+      >
+      </div>
+      {
+        STARS.map((star) => (
+          <span
+            class="animate-twinkle absolute rounded-full"
+            style={{
+              left: star.left,
+              top: star.top,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              backgroundColor: star.gold ? '#F5F1AD' : '#D6E5E5',
+              '--twinkle-delay': star.delay,
+              '--twinkle-duration': star.duration,
+            }}
+          />
+        ))
+      }
+    </div>
+    <div class="relative z-10">
+      <slot />
+    </div>
+  </body>
+</html>
