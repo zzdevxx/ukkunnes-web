@@ -126,11 +126,13 @@ const VIDEOS = [
   <header class="border-b border-line bg-app-bg/85 backdrop-blur-sm">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6">
       <a href="/" class="flex min-h-11 items-center gap-3" aria-label="UKK Unnes, beranda">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-accent text-white" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
-            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"></path>
-          </svg>
-        </span>
+        <img
+          src="/ukk-logo.png"
+          alt=""
+          width="40"
+          height="40"
+          class="h-10 w-10 rounded-[10px] ring-1 ring-line"
+        />
         <span class="leading-tight">
           <span class="block font-display text-sm font-semibold tracking-[0.18em] text-ink">UKK UNNES</span>
           <span class="block text-[11px] text-muted">Unit Kerohanian Kristen</span>
@@ -347,7 +349,7 @@ const VIDEOS = [
               class="h-full w-full object-cover"
             />
             <span class="absolute inset-0 flex items-center justify-center">
-              <span class="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-white transition group-hover:scale-105">
+              <span class="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent transition group-hover:scale-105">
                 <svg viewBox="0 0 24 24" class="ml-1 h-7 w-7" fill="currentColor" aria-hidden="true">
                   <path d="M8 5v14l11-7z"></path>
                 </svg>
@@ -377,7 +379,7 @@ const VIDEOS = [
                     class="h-full w-full object-cover"
                   />
                   <span class="absolute inset-0 flex items-center justify-center">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white transition group-hover:scale-105">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-on-accent transition group-hover:scale-105">
                       <svg viewBox="0 0 24 24" class="ml-0.5 h-5 w-5" fill="currentColor" aria-hidden="true">
                         <path d="M8 5v14l11-7z"></path>
                       </svg>
@@ -394,17 +396,17 @@ const VIDEOS = [
 
     <section id="natal" class="border-t border-line">
       <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div data-reveal class="rounded-[18px] p-6 text-white sm:p-10" style="background-color: #4c1d95">
+        <div data-reveal class="rounded-[18px] bg-brand p-6 text-white sm:p-10">
           <div class="flex items-center gap-4">
             <span aria-hidden="true" class="h-px w-10 bg-white/70"></span>
-            <p class="text-xs font-semibold tracking-[0.22em] text-[#EDE9FE] uppercase">Perayaan Natal UKK Unnes 2026</p>
+            <p class="text-xs font-semibold tracking-[0.22em] text-white/80 uppercase">Perayaan Natal UKK Unnes 2026</p>
           </div>
 
           <h2 class="mt-6 max-w-2xl text-4xl leading-tight font-extrabold tracking-tight [text-wrap:balance] sm:text-5xl">
             Kirim pesanmu, kami bacakan di acara
           </h2>
 
-          <p class="mt-6 max-w-2xl leading-relaxed text-[#EDE9FE]">
+          <p class="mt-6 max-w-2xl leading-relaxed text-white/85">
             Menfess Natal adalah ruang digital untuk jemaat mengirimkan
             ucapan, doa, dan apresiasi. Setiap pesan diperiksa tim
             Multimedia, lalu pesan terpilih diundi dan ditayangkan di
@@ -414,7 +416,7 @@ const VIDEOS = [
           <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
               href="/menfess/send"
-              class="inline-flex min-h-12 items-center rounded-[10px] bg-white px-7 py-3.5 text-sm font-bold text-[#4C1D95] transition hover:bg-[#EDE9FE]"
+              class="inline-flex min-h-12 items-center rounded-[10px] bg-white px-7 py-3.5 text-sm font-bold text-brand transition hover:bg-brand-soft"
             >
               Kirim pesan sekarang
             </a>

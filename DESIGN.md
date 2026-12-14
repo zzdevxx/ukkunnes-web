@@ -1,36 +1,44 @@
-# DESIGN.md: Arah Desain UKK Unnes Web (v3, putih ungu pekat)
+# DESIGN.md: Arah Desain UKK Unnes Web (v4, palet logo)
 
 ## Pembacaan Desain
 
-Situs resmi Unit Kerohanian Kristen Universitas Negeri Semarang untuk calon anggota, warga kampus, dan jemaat acara. Halaman utama hidup di `/home` (root me-redirect permanen, sama seperti pola zzdree.my.id). Palet mengikuti warna resmi UKK dari AD/ART Pasal 17: **ungu melambangkan keagungan kerajaan Allah, putih melambangkan kekudusan dan kemurnian Allah**. Ungu yang dipakai adalah ungu pekat (violet), bukan ungu pink. Dial ENERGY 2 / RHYTHM 2 / MOTION 1. Berbeda dari proyek Menfess (midnight emas) yang tetap berjalan di jalur `/menfess`.
+Reading this as: situs resmi unit kerohanian kampus untuk calon anggota, warga kampus, dan jemaat acara, dengan bahasa editorial yang tenang dan reverential dari ungu indigo logo UKK, dial **ENERGY 2 / RHYTHM 2 / MOTION 1**.
+
+Situs resmi Unit Kerohanian Kristen Universitas Negeri Semarang. Halaman utama hidup di `/home` (root me-redirect permanen, sama seperti pola zzdree.my.id). Palet diturunkan langsung dari logo resmi UKK (`public/ukk-logo.png`, sumber `D:\ANDREAS\UKK.png`): **indigo `#252958` dan putih**. AD/ART Pasal 17 menjelaskan maknanya: ungu melambangkan keagungan kerajaan Allah, putih melambangkan kekudusan dan kemurnian Allah. Karena logo hanya punya satu hue, skala dibuat monokromatik di sekitarnya, bukan pelangi aksen.
 
 ## Palet (token semantik di `src/styles/global.css`)
 
-Terang: latar `#FFFFFF`, tint `#F6F3FF`, permukaan `#FFFFFF`, teks `#2A1458`, redup `#5B4B8A`, aksen `#6D28D9`, aksen dalam `#4C1D95`, soft `#EDE9FE`.
-Gelap: latar abu gelap murni `#121212`, tint `#171717`, permukaan `#1C1C1C` dan `#262626`, teks `#F5F5F5`, redup `#A3A3A3`, aksen `#A78BFA`, garis putih 12 persen.
+Terang: latar `#FFFFFF`, tint `#F5F5FA`, permukaan `#FFFFFF`, teks `#191B3D`, redup `#5A5C7A`, aksen `#252958` (warna logo), aksen dalam `#191B3D`, soft `#E6E6F2`, pita brand `#252958`.
 
-Toggle terang/gelap memakai `data-theme` di elemen html, tersimpan di `localStorage`, dan mengikuti `prefers-color-scheme` pada kunjungan pertama. Semua pasangan teks terukur lulus WCAG AA di kedua tema.
+Gelap: latar abu gelap murni `#121212`, tint `#171717`, permukaan `#1C1C1C` dan `#262626`, teks `#F5F5F5`, redup `#A3A3A3`, aksen lavender-indigo `#B9BBE3`, aksen dalam `#D6D7F0`, pita brand `#2B2F5E`, garis putih 12 persen.
+
+Rasio kontras yang diukur dengan checker antislop-human: teks terang 16.59:1, redup terang 6.47:1, putih di aksen 13.67:1, teks gelap 17.18:1, redup gelap 7.43:1, aksen gelap 10.06:1, teks gelap di aksen terang 8.91:1. Semua lulus WCAG AA.
+
+Toggle terang/gelap memakai `data-theme` di elemen html, tersimpan di `localStorage`, dan mengikuti `prefers-color-scheme` pada kunjungan pertama. Ikon memakai token `on-accent`, bukan putih paksa, supaya kontras tetap lulus di kedua tema.
 
 ## Tipografi
 
-Plus Jakarta Sans untuk display dan body (display extrabold, tracking rapat). Cinzel hanya untuk wordmark UKK UNNES. Judul ditulis sebagai kalimat.
+Plus Jakarta Sans untuk display dan body (display extrabold, tracking rapat). Cinzel hanya untuk wordmark UKK UNNES, sejalan dengan huruf kapital berjarak pada logo. Label seksi memakai huruf kapital berjarak karena mengutip huruf UNNES/SEMARANG di logo, bukan gaya default. Judul ditulis sebagai kalimat.
 
 ## Permukaan, Kaca, dan Glow (dosis antislop)
 
-- Blur kaca hanya pada header lengket (satu elemen, untuk keterbacaan navigasi di atas latar bintang).
-- Glow hanya pada CTA utama (`.btn-primary`, bayangan ungu lembut) dan radial sangat halus di puncak halaman.
-- Panel solid dengan border 1px, radius panel 18px, tombol persegi radius 10px, chip dan lingkaran hanya untuk ikon. Tanpa gradien permukaan, tanpa bayangan besar lain.
+- Blur kaca hanya pada header lengket, satu elemen, untuk keterbacaan navigasi saat konten lewat di bawahnya.
+- Glow hanya pada CTA utama (`.btn-primary`, bayangan indigo lembut). Tidak ada radial glow latar, tidak ada bintang dekoratif.
+- Panel solid dengan border 1px, radius panel 18px, media video 16px dan 12px, tombol persegi radius 10px, lingkaran hanya untuk tombol putar ikon. Tanpa gradien permukaan, tanpa bayangan besar lain.
 
 ## Gerak
 
-Reveal sekali per seksi saat terlihat (IntersectionObserver, transisi 0.6 detik), bintang berkelap lambat, dan hover singkat pada tombol. Semua dimatikan pada `prefers-reduced-motion`. Tidak ada animasi berulang lain.
+Reveal sekali per seksi saat terlihat (IntersectionObserver, transisi 0.6 detik, translate 14px) dan hover singkat pada tombol. Tidak ada animasi berulang. Semua dimatikan pada `prefers-reduced-motion`.
 
 ## Konten
 
-Profil, visi, misi (Bersatu, Melayani, Bersaksi), tujuan, lambang, dan kepanitiaan diambil dari Anggaran Dasar/Anggaran Rumah Tangga UKK Unnes (disahkan 28 Februari 2026). Kegiatan rutin (Ibadah Selasa, Komsel) dari buletin resmi. Media sosial dan video tertanam dari kanal resmi `@ukkunnes`. Kredit developer `zzdree` (zzdree.my.id) tampil di footer.
+Profil, visi, misi (Bersatu, Melayani, Bersaksi), tujuan, lambang, dan kepanitiaan diambil dari Anggaran Dasar/Anggaran Rumah Tangga UKK Unnes (disahkan 28 Februari 2026). Kegiatan rutin (Ibadah Selasa, Komsel) dari buletin resmi. Media sosial dan video tertanam dari kanal resmi `@ukkunnes`. Kredit developer `zzdree` (zzdree.my.id) tampil di footer. Logo resmi dari pemilik dipasang di header dan dipakai sebagai favicon serta apple-touch-icon.
 
-## Keputusan yang Dicat dan Alasannya
+## Keputusan yang Dicatat dan Alasannya
 
 - `/home` sebagai halaman utama dengan redirect permanen dari root: pola yang sama dengan situs pribadi pengembang, konsisten untuk pengunjung yang mengetik alamat pendek.
+- Warna diambil dari logo, bukan dikarang: identitas UKK harus terasa sejak layar pertama, dan AD/ART sudah memberi makna pada ungu dan putih.
+- Skala monokromatik: satu hue dari logo dipakai untuk seluruh hierarki, sehingga aksen tetap bermakna dan halaman tidak jatuh ke gradien biru-ungu generik.
 - Video memakai facade thumbnail: halaman tetap ringan, iframe YouTube nocookie baru dimuat saat pengunjung mengklik.
-- Pita Natal memakai ungu pekat tetap di kedua tema agar kontras teks putihnya stabil.
+- Pita Natal memakai indigo brand tetap di kedua tema agar kontras teks putihnya stabil.
+- Bintang berkedip dan radial glow latar dibuang: keduanya dekorasi berulang tanpa tujuan UX, gagal uji purpose antislop dan menambah biaya render.

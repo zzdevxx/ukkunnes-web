@@ -12,20 +12,7 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const STARS = [
-  { left: '6%', top: '12%', size: 2, delay: '0s', duration: '4.2s' },
-  { left: '14%', top: '28%', size: 3, delay: '1.1s', duration: '5s', gold: true },
-  { left: '31%', top: '21%', size: 2, delay: '0.7s', duration: '4.6s' },
-  { left: '54%', top: '8%', size: 2, delay: '0.3s', duration: '4.4s' },
-  { left: '65%', top: '19%', size: 3, delay: '2.7s', duration: '4.8s', gold: true },
-  { left: '84%', top: '25%', size: 2, delay: '0.9s', duration: '5.1s' },
-  { left: '92%', top: '14%', size: 2, delay: '2.1s', duration: '4.1s', gold: true },
-  { left: '26%', top: '68%', size: 2, delay: '0.4s', duration: '5.4s', gold: true },
-  { left: '71%', top: '62%', size: 2, delay: '1.2s', duration: '3.7s' },
-  { left: '18%', top: '86%', size: 2, delay: '2.2s', duration: '4.5s' },
-  { left: '80%', top: '88%', size: 3, delay: '0.8s', duration: '5.3s' },
-];
+const logoURL = new URL('/ukk-logo.png', Astro.site);
 ---
 
 <!doctype html>
@@ -40,10 +27,14 @@ const STARS = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="UKK Unnes" />
+    <meta property="og:image" content={logoURL} />
+    <meta property="og:image:alt" content="Lambang UKK Unnes" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="twitter:image" content={logoURL} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     <script is:inline>
       (function () {
@@ -68,33 +59,10 @@ const STARS = [
   <body>
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
     >
       Lewati ke konten utama
     </a>
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div
-        class="absolute inset-x-0 top-0 h-[420px]"
-        style="background: radial-gradient(ellipse 90% 100% at 50% 0%, var(--accent-soft), transparent 70%)"
-      >
-      </div>
-      {
-        STARS.map((star) => (
-          <span
-            class="animate-twinkle absolute rounded-full"
-            style={{
-              left: star.left,
-              top: star.top,
-              width: `${star.size}px`,
-              height: `${star.size}px`,
-              backgroundColor: star.gold ? 'var(--accent)' : 'var(--muted)',
-              '--twinkle-delay': star.delay,
-              '--twinkle-duration': star.duration,
-            }}
-          />
-        ))
-      }
-    </div>
     <div class="relative z-10">
       <slot />
     </div>
