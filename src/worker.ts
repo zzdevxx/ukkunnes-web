@@ -77,18 +77,48 @@ function unavailablePageHtml(): string {
   <div class="mark">&#10022;</div>
   <h1>Sedang ramai sebentar</h1>
   <p>Halaman Menfess belum bisa dimuat. Ini gangguan sementara, bukan kesalahanmu.</p>
-  <p class="count">Mencoba lagi otomatis dalam <strong id="countdown">${RETRY_AFTER_SECONDS}</strong> detik...</p>
+  <p class="count" id="note">Mencoba lagi otomatis dalam <strong id="countdown">${RETRY_AFTER_SECONDS}</strong> detik...</p>
   <a class="btn" href="">Coba lagi sekarang</a>
   <p class="fine">Pesan yang sudah terkirim tidak hilang. Cukup tunggu sebentar.</p>
 </main>
 <script>
   (function () {
-    var left = ${RETRY_AFTER_SECONDS};
+    var KEY = "menfess-retry-v1";
+    var BASE = ${RETRY_AFTER_SECONDS};
+    var MAX = 120;
+    var MAX_TRIES = 8;
+    var TTL = 5 * 60 * 1000;
+    var now = Date.now();
+    var state = { tries: 0, firstAt: now, expiresAt: 0 };
+    try {
+      var raw = sessionStorage.getItem(KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.expiresAt > now) state = parsed;
+      }
+    } catch (e) {}
     var el = document.getElementById("countdown");
+    var note = document.getElementById("note");
+    if (state.tries >= MAX_TRIES) {
+      if (note) note.textContent = "Masih ramai. Tekan tombol di bawah untuk mencoba lagi.";
+      return;
+    }
+    var left = Math.min(BASE * Math.pow(2, state.tries), MAX);
+    if (el) el.textContent = String(left);
     var timer = setInterval(function () {
       left -= 1;
-      if (el) el.textContent = String(left);
-      if (left <= 0) { clearInterval(timer); location.reload(); }
+      if (el) el.textContent = String(Math.max(left, 0));
+      if (left <= 0) {
+        clearInterval(timer);
+        try {
+          sessionStorage.setItem(KEY, JSON.stringify({
+            tries: state.tries + 1,
+            firstAt: state.firstAt,
+            expiresAt: Date.now() + TTL
+          }));
+        } catch (e) {}
+        location.reload();
+      }
     }, 1000);
   })();
 </script>
