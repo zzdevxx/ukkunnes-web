@@ -72,3 +72,81 @@ test('non-menfess paths fall through to ASSETS', async () => {
   assert.equal(await res.text(), 'ASSET:/');
   assert.equal(calls.length, 0);
 });
+
+test('HTML navigation gets a friendly retry page when upstream fails', async () => {
+  const { worker, env } = workerFor(async () => {
+    throw new Error('binding failed');
+  });
+  const res = await worker.fetch(
+    new Request(`${ORIGIN}/menfess/send`, { headers: { accept: 'text/html' } }),
+    env,
+  );
+  assert.equal(res.status, 503);
+  assert.match(res.headers.get('content-type'), /text\/html/);
+  assert.equal(res.headers.get('retry-after'), '10');
+  const body = await res.text();
+  assert.match(body, /Sedang ramai/);
+  assert.match(body, /id="countdown"/);
+  assert.match(body, /location\.reload\(\)/);
+});
+
+test('API requests keep the JSON problem response with Retry-After', async () => {
+  const { worker, env } = workerFor(async () => {
+    throw new Error('binding failed');
+  });
+  const res = await worker.fetch(
+    new Request(`${ORIGIN}/menfess/api/messages`, {
+      headers: { accept: 'application/json' },
+    }),
+    env,
+  );
+  assert.equal(res.status, 503);
+  assert.match(res.headers.get('content-type'), /application\/problem\+json/);
+  assert.equal(res.headers.get('retry-after'), '10');
+  const body = await res.json();
+  assert.equal(body.type, 'https://ukkunnes.my.id/problems/upstream-unavailable');
+});
+
+test('asset requests keep the JSON problem response', async () => {
+  const { worker, env } = workerFor(async () => {
+    throw new Error('binding failed');
+  });
+  const res = await worker.fetch(
+    new Request(`${ORIGIN}/menfess/_next/static/chunk.js`),
+    env,
+  );
+  assert.equal(res.status, 503);
+  assert.match(res.headers.get('content-type'), /application\/problem\+json/);
+});
+
+test('upstream 5xx HTML is replaced by the friendly retry page', async () => {
+  const { worker, env } = workerFor(
+    async () =>
+      new Response('<html>boom</html>', {
+        status: 500,
+        headers: { 'content-type': 'text/html' },
+      }),
+  );
+  const res = await worker.fetch(
+    new Request(`${ORIGIN}/menfess/wall`, { headers: { accept: 'text/html' } }),
+    env,
+  );
+  assert.equal(res.status, 503);
+  assert.match(await res.text(), /Sedang ramai/);
+});
+
+test('upstream HTML success passes through unchanged', async () => {
+  const { worker, env } = workerFor(
+    async () =>
+      new Response('<html>ok</html>', {
+        status: 200,
+        headers: { 'content-type': 'text/html' },
+      }),
+  );
+  const res = await worker.fetch(
+    new Request(`${ORIGIN}/menfess/wall`, { headers: { accept: 'text/html' } }),
+    env,
+  );
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), '<html>ok</html>');
+});
